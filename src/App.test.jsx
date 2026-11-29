@@ -134,7 +134,7 @@ test('keeps the lossless image compressor on the Utilities route', () => {
   render(<App />);
 
   expect(screen.getByText(/lossless image compressor/i)).toBeInTheDocument();
-  expect(screen.getByLabelText(/choose png or svg/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/choose png, jpeg, or svg/i)).toBeInTheDocument();
 });
 
 test('generates and downloads a QR code from entered text', async () => {
