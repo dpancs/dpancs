@@ -62,7 +62,7 @@ function Utilities() {
   useSeo({
     title: 'Developer Utilities | Deep Pancholi',
     description:
-      'Free browser-based developer utilities by Deep Pancholi: generate UUIDs and QR codes, and compress PNG or SVG images.',
+      'Free browser-based developer utilities by Deep Pancholi: generate UUIDs and QR codes, and compress PNG, JPEG, or SVG images.',
     path: '/utilities',
   });
 
@@ -194,15 +194,15 @@ function Utilities() {
             <div className="utility-heading">
               <div>
                 <p className="utility-label">Lossless image compressor</p>
-                <p className="utility-description">Reduce PNG or SVG size in your browser. Your image stays on your device.</p>
+                <p className="utility-description">Losslessly reduce PNG or SVG size. JPEGs are preserved because recompressing them would lose quality. Your image stays on your device.</p>
               </div>
             </div>
 
             <label className="file-picker">
-              Choose PNG or SVG
+              Choose PNG, JPEG, or SVG
               <input
                 type="file"
-                accept="image/png,image/svg+xml,.png,.svg"
+                accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg"
                 onChange={async ({ target }) => {
                   const file = target.files[0];
                   if (!file) return;
@@ -211,13 +211,22 @@ function Utilities() {
                   setCompressedFile(null);
                   setCompressionStatus('Compressing…');
                   try {
-                    const blob = file.type === 'image/svg+xml'
+                    const isSvg = file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg');
+                    const isJpeg = file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name);
+                    const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
+                    if (!isSvg && !isJpeg && !isPng) {
+                      throw new Error('Choose a PNG, JPEG, or SVG image.');
+                    }
+
+                    const blob = isSvg
                       ? new Blob([minifySvg(await file.text())], { type: 'image/svg+xml' })
-                      : await compressPng(file);
+                      : isJpeg ? file : await compressPng(file);
                     const result = blob.size < file.size ? blob : file;
                     setCompressedFile({ blob: result, name: file.name, originalSize: file.size });
                     setCompressionStatus(
-                      result.size < file.size
+                      isJpeg
+                        ? 'JPEG is already compressed. The original was preserved to avoid quality loss.'
+                        : result.size < file.size
                         ? `${formatBytes(file.size)} → ${formatBytes(result.size)} (${Math.round((1 - result.size / file.size) * 100)}% smaller)`
                         : 'This file is already smaller than the lossless result.',
                     );
@@ -240,7 +249,7 @@ function Utilities() {
                 disabled={isCompressing}
                 onClick={() => downloadFile(compressedFile.blob, compressedFile.name)}
               >
-                Download compressed file
+                Download result
               </button>
             )}
           </div>
