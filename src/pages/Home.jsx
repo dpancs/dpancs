@@ -54,11 +54,36 @@ function Home() {
     path: '/',
     schema: {
       '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: 'Deep Pancholi',
-      url: 'https://deepintheai.com/',
-      jobTitle: 'Senior Software Engineering Manager',
-      sameAs: ['https://www.linkedin.com/in/deeppancholi/', 'https://x.com/DPancs'],
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: 'Deep Pancholi',
+          url: 'https://deepintheai.com/',
+          description:
+            'Personal website, engineering leadership portfolio, developer utilities, and blog by Deep Pancholi.',
+        },
+        {
+          '@type': 'Person',
+          name: 'Deep Pancholi',
+          url: 'https://deepintheai.com/',
+          image: 'https://deepintheai.com/profile.jpg',
+          jobTitle: 'Senior Software Engineering Manager',
+          worksFor: { '@type': 'Organization', name: 'Lyra Health' },
+          alumniOf: [
+            { '@type': 'CollegeOrUniversity', name: 'University of Texas at Arlington' },
+            { '@type': 'CollegeOrUniversity', name: 'Nirma Institute of Technology' },
+          ],
+          knowsAbout: [
+            'Software Engineering Leadership',
+            'Full-Stack Architecture',
+            'Generative AI',
+            'Healthcare Technology',
+            'Fintech',
+            'AWS & Kubernetes',
+          ],
+          sameAs: ['https://www.linkedin.com/in/deeppancholi/', 'https://x.com/DPancs'],
+        },
+      ],
     },
   });
 
@@ -66,7 +91,7 @@ function Home() {
     <main className="home-page">
       <section className="home-hero">
         <div className="home-hero-photo">
-          <img src="/profile.jpg" alt="Deep Pancholi" />
+          <img src="/profile.jpg" alt="Deep Pancholi" width="260" height="260" fetchPriority="high" />
           <nav className="home-social-links" aria-label="Contact and social links">
             <a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer" aria-label="Deep Pancholi on LinkedIn">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 3.5a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM3.8 9h2.9v11H3.8V9Zm4.8 0h2.8v1.5h.1a3.1 3.1 0 0 1 2.8-1.7c3 0 3.6 2 3.6 4.5V20H15v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H8.6V9Z" /></svg>
@@ -135,10 +160,16 @@ function Home() {
         <div className="home-container">
           <h2>Let&apos;s Connect</h2>
           <div className="home-connect-buttons">
-            <Link className="home-button home-button-primary" to="/resume">
+            <Link className="home-button home-button-primary" to="/resume/">
               View Resume
             </Link>
-            <Link className="home-button home-button-secondary" to="/contact">
+            <Link className="home-button home-button-secondary" to="/blog/">
+              Read the Blog
+            </Link>
+            <Link className="home-button home-button-secondary" to="/utilities/">
+              Developer Utilities
+            </Link>
+            <Link className="home-button home-button-secondary" to="/contact/">
               Contact Me
             </Link>
           </div>

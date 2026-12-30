@@ -188,7 +188,7 @@ const migratedPosts = [
     ],
     "excerpt": "Error on part of google that I noticed in the email I received today from google offers. Not good google!!!",
     "body": [
-      { "type": "image", "src": "/images/migrated/google-error/screenshot.png", "alt": "image" },
+      { "type": "image", "src": "/images/migrated/google-error/screenshot.png", "alt": "Google Offers email screenshot misspelling Italian as Itilain" },
       "Error on part of google that I noticed in the email I received today from google offers. Not good google!!!"
     ]
   },

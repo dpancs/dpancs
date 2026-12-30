@@ -63,7 +63,20 @@ function Utilities() {
     title: 'Developer Utilities | Deep Pancholi',
     description:
       'Free browser-based developer utilities by Deep Pancholi: generate UUIDs and QR codes, and compress PNG, JPEG, or SVG images.',
-    path: '/utilities',
+    path: '/utilities/',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Developer Utilities by Deep Pancholi',
+      url: 'https://deepintheai.com/utilities/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description:
+        'Free client-side developer utilities to generate QR codes and UUID v4 identifiers, and losslessly compress PNG or SVG images in your browser.',
+      author: { '@type': 'Person', name: 'Deep Pancholi', url: 'https://deepintheai.com/' },
+    },
   });
 
   async function generateQrCode(event) {
@@ -140,7 +153,7 @@ function Utilities() {
           <div className="uuid-tool">
             <div className="uuid-tool-heading">
               <div>
-                <p className="utility-label">UUID v4 generator</p>
+                <h2 className="utility-label">UUID v4 generator</h2>
                 <p className="utility-description">A random identifier for development and testing.</p>
               </div>
               <span className="uuid-version">v4</span>
@@ -193,7 +206,7 @@ function Utilities() {
           <div className="image-tool">
             <div className="utility-heading">
               <div>
-                <p className="utility-label">Lossless image compressor</p>
+                <h2 className="utility-label">Lossless image compressor</h2>
                 <p className="utility-description">Losslessly reduce PNG or SVG size. JPEGs are preserved because recompressing them would lose quality. Your image stays on your device.</p>
               </div>
             </div>

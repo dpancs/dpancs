@@ -1,398 +1,398 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Update this file when adding, removing, or renaming routes or posts. -->
+<!-- Auto-generated from src/pages/Blog.jsx during yarn build. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://deepintheai.com/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-01-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog</loc>
+    <loc>https://deepintheai.com/blog/</loc>
     <lastmod>2026-01-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/resume</loc>
-    <lastmod>2026-09-14</lastmod>
+    <loc>https://deepintheai.com/resume/</loc>
+    <lastmod>2026-01-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/contact</loc>
-    <lastmod>2026-09-14</lastmod>
+    <loc>https://deepintheai.com/utilities/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://deepintheai.com/contact/</loc>
+    <lastmod>2026-01-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/utilities</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://deepintheai.com/blog/why-games-expire-consumer-rights-in-gaming</loc>
+    <loc>https://deepintheai.com/blog/why-games-expire-consumer-rights-in-gaming/</loc>
     <lastmod>2026-01-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/software-engineering-interviews-so-flawed</loc>
+    <loc>https://deepintheai.com/blog/software-engineering-interviews-so-flawed/</loc>
     <lastmod>2021-08-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/from-android-back-to-ios</loc>
+    <loc>https://deepintheai.com/blog/from-android-back-to-ios/</loc>
     <lastmod>2020-06-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/home-sweet-home</loc>
+    <loc>https://deepintheai.com/blog/home-sweet-home/</loc>
     <lastmod>2020-04-30</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/why-air-india-why</loc>
+    <loc>https://deepintheai.com/blog/why-air-india-why/</loc>
     <lastmod>2019-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot</loc>
+    <loc>https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/</loc>
     <lastmod>2018-11-30</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/blessed-with-a-daughter</loc>
+    <loc>https://deepintheai.com/blog/blessed-with-a-daughter/</loc>
     <lastmod>2018-08-06</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js</loc>
+    <loc>https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/</loc>
     <lastmod>2017-01-20</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway</loc>
+    <loc>https://deepintheai.com/blog/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/</loc>
     <lastmod>2016-10-17</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/windows-usb-external-hdd-on-osx</loc>
+    <loc>https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/</loc>
     <lastmod>2016-07-04</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/white-water-rafting</loc>
+    <loc>https://deepintheai.com/blog/white-water-rafting/</loc>
     <lastmod>2016-06-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/lastpass-password-manager</loc>
+    <loc>https://deepintheai.com/blog/lastpass-password-manager/</loc>
     <lastmod>2016-06-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/captain-america-civil-war-review</loc>
+    <loc>https://deepintheai.com/blog/captain-america-civil-war-review/</loc>
     <lastmod>2016-05-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/the-comcast-nightmare</loc>
+    <loc>https://deepintheai.com/blog/the-comcast-nightmare/</loc>
     <lastmod>2016-05-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/t-mobile-torture</loc>
+    <loc>https://deepintheai.com/blog/t-mobile-torture/</loc>
     <lastmod>2016-02-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/north-yellowstone-winter-2015</loc>
+    <loc>https://deepintheai.com/blog/north-yellowstone-winter-2015/</loc>
     <lastmod>2015-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/prem-ratan-dhan-payo-maine-sardard-payo</loc>
+    <loc>https://deepintheai.com/blog/prem-ratan-dhan-payo-maine-sardard-payo/</loc>
     <lastmod>2015-11-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/mongodb-3-0-authentication-issue</loc>
+    <loc>https://deepintheai.com/blog/mongodb-3-0-authentication-issue/</loc>
     <lastmod>2015-09-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/motorcycle-dl389-in-us</loc>
+    <loc>https://deepintheai.com/blog/motorcycle-dl389-in-us/</loc>
     <lastmod>2015-09-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/the-spy-movie-review</loc>
+    <loc>https://deepintheai.com/blog/the-spy-movie-review/</loc>
     <lastmod>2015-06-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/toyota-prius-my-new-car</loc>
+    <loc>https://deepintheai.com/blog/toyota-prius-my-new-car/</loc>
     <lastmod>2015-04-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/cricket</loc>
+    <loc>https://deepintheai.com/blog/cricket/</loc>
     <lastmod>2015-03-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/oracle-export-empty-tables</loc>
+    <loc>https://deepintheai.com/blog/oracle-export-empty-tables/</loc>
     <lastmod>2015-02-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/tcs-layoffs-controversy</loc>
+    <loc>https://deepintheai.com/blog/tcs-layoffs-controversy/</loc>
     <lastmod>2015-01-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class</loc>
+    <loc>https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/</loc>
     <lastmod>2014-11-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/ora-28001-the-password-has-expired</loc>
+    <loc>https://deepintheai.com/blog/ora-28001-the-password-has-expired/</loc>
     <lastmod>2014-06-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/lindt-intense-orange</loc>
+    <loc>https://deepintheai.com/blog/lindt-intense-orange/</loc>
     <lastmod>2014-02-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/rahul-gandhi-fit-to-be-a-leader</loc>
+    <loc>https://deepintheai.com/blog/rahul-gandhi-fit-to-be-a-leader/</loc>
     <lastmod>2014-01-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/dhoom-3-review</loc>
+    <loc>https://deepintheai.com/blog/dhoom-3-review/</loc>
     <lastmod>2013-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/long-flight-no-worries</loc>
+    <loc>https://deepintheai.com/blog/long-flight-no-worries/</loc>
     <lastmod>2013-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/goliyon-ki-raasleela-ram-leela-review</loc>
+    <loc>https://deepintheai.com/blog/goliyon-ki-raasleela-ram-leela-review/</loc>
     <lastmod>2013-11-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/netflix-on-ubuntu</loc>
+    <loc>https://deepintheai.com/blog/netflix-on-ubuntu/</loc>
     <lastmod>2013-10-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/apple-service</loc>
+    <loc>https://deepintheai.com/blog/apple-service/</loc>
     <lastmod>2013-10-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/python-learning-intermediate-level</loc>
+    <loc>https://deepintheai.com/blog/python-learning-intermediate-level/</loc>
     <lastmod>2013-09-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/removing-header-from-csv-file</loc>
+    <loc>https://deepintheai.com/blog/removing-header-from-csv-file/</loc>
     <lastmod>2013-08-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/traffic-school</loc>
+    <loc>https://deepintheai.com/blog/traffic-school/</loc>
     <lastmod>2013-08-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/the-rise-of-the-minions</loc>
+    <loc>https://deepintheai.com/blog/the-rise-of-the-minions/</loc>
     <lastmod>2013-07-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/uberconference</loc>
+    <loc>https://deepintheai.com/blog/uberconference/</loc>
     <lastmod>2013-06-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/family-guy-hilarious</loc>
+    <loc>https://deepintheai.com/blog/family-guy-hilarious/</loc>
     <lastmod>2013-06-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/the-golden-gate-relay-a-run-for-cause</loc>
+    <loc>https://deepintheai.com/blog/the-golden-gate-relay-a-run-for-cause/</loc>
     <lastmod>2013-05-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/mio-liquid-water-enhancer</loc>
+    <loc>https://deepintheai.com/blog/mio-liquid-water-enhancer/</loc>
     <lastmod>2013-04-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/javascript-associative-arrays</loc>
+    <loc>https://deepintheai.com/blog/javascript-associative-arrays/</loc>
     <lastmod>2013-03-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/inception-time-awesome-tune</loc>
+    <loc>https://deepintheai.com/blog/inception-time-awesome-tune/</loc>
     <lastmod>2013-03-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/losing-wealth-my-perspective</loc>
+    <loc>https://deepintheai.com/blog/losing-wealth-my-perspective/</loc>
     <lastmod>2013-02-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/taco-bell-my-favorite</loc>
+    <loc>https://deepintheai.com/blog/taco-bell-my-favorite/</loc>
     <lastmod>2013-02-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/gujarati-song-pankhida-ne-pinjru</loc>
+    <loc>https://deepintheai.com/blog/gujarati-song-pankhida-ne-pinjru/</loc>
     <lastmod>2013-01-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/west-yellowstone-national-park</loc>
+    <loc>https://deepintheai.com/blog/west-yellowstone-national-park/</loc>
     <lastmod>2013-01-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/google-error</loc>
+    <loc>https://deepintheai.com/blog/google-error/</loc>
     <lastmod>2012-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/mankind-the-road-to-destruction</loc>
+    <loc>https://deepintheai.com/blog/mankind-the-road-to-destruction/</loc>
     <lastmod>2012-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/mysql-to-mongo-query-converter</loc>
+    <loc>https://deepintheai.com/blog/mysql-to-mongo-query-converter/</loc>
     <lastmod>2012-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/south-lake-tahoe</loc>
+    <loc>https://deepintheai.com/blog/south-lake-tahoe/</loc>
     <lastmod>2012-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/life-of-pi-or-life-of-pi-and-tiger</loc>
+    <loc>https://deepintheai.com/blog/life-of-pi-or-life-of-pi-and-tiger/</loc>
     <lastmod>2012-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/mcdonalds-im-hatin-it</loc>
+    <loc>https://deepintheai.com/blog/mcdonalds-im-hatin-it/</loc>
     <lastmod>2012-11-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/samsung-mobile-devices</loc>
+    <loc>https://deepintheai.com/blog/samsung-mobile-devices/</loc>
     <lastmod>2012-10-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/action-and-reaction-the-emotional-story</loc>
+    <loc>https://deepintheai.com/blog/action-and-reaction-the-emotional-story/</loc>
     <lastmod>2012-10-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/short-stories-by-o-henry</loc>
+    <loc>https://deepintheai.com/blog/short-stories-by-o-henry/</loc>
     <lastmod>2012-09-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/the-sad-demise-of-blackberry</loc>
+    <loc>https://deepintheai.com/blog/the-sad-demise-of-blackberry/</loc>
     <lastmod>2012-08-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/did-the-dark-knight-rise</loc>
+    <loc>https://deepintheai.com/blog/did-the-dark-knight-rise/</loc>
     <lastmod>2012-07-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/the-dark-knight-rises</loc>
+    <loc>https://deepintheai.com/blog/the-dark-knight-rises/</loc>
     <lastmod>2012-07-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/just-thinking-about-cell-phones</loc>
+    <loc>https://deepintheai.com/blog/just-thinking-about-cell-phones/</loc>
     <lastmod>2012-07-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://deepintheai.com/blog/removing-synced-picasa-pictures-from-android</loc>
+    <loc>https://deepintheai.com/blog/removing-synced-picasa-pictures-from-android/</loc>
     <lastmod>2012-07-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

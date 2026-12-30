@@ -194,9 +194,9 @@ const originalPosts = [
       'In future, if the call volumes increase beyond a certain point, we can expose an endpoint from within our app to handle the response for call forwarding.',
       { type: 'heading', text: 'TwiML Bins' },
       'For simple call forwarding with no scheduled switch, Twilio provides a nice XML like language called TwiML (Twilio Markup Language). When we port numbers to Twilio, twilio provides us with the ability to call external URL using TwiML (Twilio Markup Language) or webhooks.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/twilio-1.png', alt: 'twilio_1' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/twilio-1.png', alt: 'Twilio phone numbers configuration screen showing TwiML Bin setup' },
       'If you navigate to Phone numbers and purchase a number, you can setup simple call forwarding at all times by clicking on the + sign next to TwiML dropdown which will take you to the screen below and allow you to configure the call forwarding to number 1-123-456-7890 in my sample case.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/twilio-2.png', alt: 'twilio2' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/twilio-2.png', alt: 'Twilio TwiML Bin editor configured for simple call forwarding' },
       'For more information on the TwiML syntax for the Dial verb, you can navigate to the Dial Verb API. For our requirement to allow call forwarding for specific hours, however, this approach will not work. TwiML doesn’t allow complex conditional call forwarding. To allow for that, we need to host our own webhook code online.',
       { type: 'heading', text: 'AWS Lambda' },
       'AWS Lambda is a compute service that allows user to upload code that will be run as a service on AWS infrastructure. In our case, we want to trigger the execution when we have a call event on any of the twilio numbers. I am using Node.js for the project because it has a good support community for Lambda on AWS. What we want to do is check for the time of the day when the call is generated and based on that respond with a different TwiML to forward call.',
@@ -209,23 +209,23 @@ const originalPosts = [
       { type: 'heading', text: 'Setting up AWS Lambda' },
       'Once you login to the AWS management console, navigate to Lambda under compute section. On clicking the create a new function link, you will be navigated to blueprint page. In this case, select runtime of ‘Node.js 4.3’ and filter for ‘twilio-simple-blueprint’.',
       'This will take you to the configure triggers page. We want our trigger to be an HTTP POST call from Twilio and we will be using API Gateway to handle the event trigger. Configure the service as following figure shows.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/trigger.png', alt: 'trigger' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/trigger.png', alt: 'AWS Lambda configure triggers screen using API Gateway HTTP POST' },
       'Lastly, we get to the configure function page. Name your function the same name as the .js file which will be the entry point to the Node.js code and that contains the exports.handler function. Modify the handler on the config UI to be twilioCallForwarding.handler. As we are not going to access any other AWS data (RDS, S3, etc) we don’t need to define a VPC for the function.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/function.png', alt: 'function' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/function.png', alt: 'AWS Lambda function configuration screen with Node.js handler' },
       'Notice that I have used an existing role that I had created previously for another project. This role has policies defined that allow access to AWS Lambda, Cloudwatch, API gateway and S3 bucket operations. Upload a zip named twilioCallForwarding.zip which contains the .javascript source files and all necessary node_modules and head onto the next review screen. Once you review the function, we can proceed to test the function and verify results.',
       { type: 'heading', text: 'Setting up API gateway' },
       'Proceed to Amazon API Gateway service and click on Create API and enter values as below. This will create an API for us that we need to add methods/endpoints to. Amazon refers to them as resources. Click on Actions dropdown and create a New Child Resource with name CallForwarding having resource path of callForwarding. Select the newly created resource and add a new method to it for POST operation.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-1.png', alt: 'api1' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-1.png', alt: 'Amazon API Gateway create API and callForwarding POST resource' },
       'Next, we will setup the POST method to use our Lambda function located in us-west-2 region. This will take us to a screen with Method execution flow outlined. Click on the Integration Request and open the Body mapping templates. Twilio uses form-urlencoded type to send parameters across which include information such as From number, to number, region of call origination, destination of call, state of the call, etc.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/updated-api.png', alt: 'updatedapi' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/updated-api.png', alt: 'Amazon API Gateway Integration Request configured for AWS Lambda' },
       'Add a mapping template for type application/x-www-form-urlencoded. Modify the Method Request to be open for everyone so as to allow everyone access to the API without the need for API key. This will allow Twilio to call our Endpoint from outside the amazon network.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-3.png', alt: 'api3' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-3.png', alt: 'Amazon API Gateway body mapping template for form-urlencoded requests' },
       'Next, navigate into the Method Response section and add a Response Model to allow for application/xml response as Twilio expects xml response from our service to redirect calls. Don’t worry about the response headers as they will be set automatically later on.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-4.png', alt: 'api4' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-4.png', alt: 'Amazon API Gateway Method Response model for application/xml' },
       'Lastly, we need to configure the Integration Response section and add Body Mapping Template that will return application/json with following template. Now navigate back to the method execution screen and click on our resource method. From the Actions dropdown, select Enable CORS and test the API endpoint.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-5.png', alt: 'api5' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/api-5.png', alt: 'Amazon API Gateway Integration Response body mapping template' },
       'As a final step, we need to set the URL provided by the API gateway in the Twilio webhook section for phone numbers as shown in the diagram below. Now calling this Twilio number will forward calls depending on the time of the day.',
-      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/final-screen.png', alt: 'screen-shot-2016-10-17-at-10-48-43-pm' },
+      { type: 'image', src: '/images/migrated/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/final-screen.png', alt: 'Twilio phone number webhook set to the API Gateway endpoint URL' },
     ],
   },
   {
@@ -261,6 +261,52 @@ export const posts = [
 
 const categories = ['All', ...new Set(posts.map((post) => post.category))];
 
+function getPostWordCount(post) {
+  const text = (post.body || [])
+    .map((block) => {
+      if (typeof block === 'string') return block;
+      if (block.type === 'list') return block.items.join(' ');
+      if (block.text) return block.text;
+      return '';
+    })
+    .join(' ');
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+function getReadingTimeMinutes(wordCount) {
+  return Math.max(1, Math.ceil(wordCount / 220));
+}
+
+function getFirstPostImage(post) {
+  for (const block of post.body || []) {
+    if (typeof block !== 'string') {
+      if (block.type === 'image' && block.src) return block;
+      if (block.type === 'gallery' && block.images?.length) return block.images[0];
+    }
+  }
+  return undefined;
+}
+
+function getRelatedPosts(currentPost, limit = 3) {
+  const tagSet = new Set((currentPost.tags || []).map((tag) => tag.toLowerCase()));
+  return posts
+    .filter((candidate) => candidate.slug !== currentPost.slug)
+    .map((candidate) => {
+      let score = 0;
+      if (candidate.category === currentPost.category && currentPost.category !== 'Uncategorized') {
+        score += 2;
+      }
+      for (const tag of candidate.tags || []) {
+        if (tagSet.has(tag.toLowerCase())) score += 1;
+      }
+      return { candidate, score };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || new Date(b.candidate.date) - new Date(a.candidate.date))
+    .slice(0, limit)
+    .map((entry) => entry.candidate);
+}
+
 function BlogIndex() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
@@ -273,10 +319,16 @@ function BlogIndex() {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: SITE.name,
-      url: SITE.url,
+      name: `${SITE.name} Blog`,
+      url: `${SITE.url}/blog/`,
       description: SITE.description,
-      author: { '@type': 'Person', name: SITE.author },
+      author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/` },
+      blogPost: posts.slice(0, 10).map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: `${SITE.url}/blog/${post.slug}/`,
+        datePublished: toIsoDate(post.date),
+      })),
     },
   });
 
@@ -312,8 +364,8 @@ function BlogIndex() {
             <p>{featuredPost.excerpt}</p>
           </div>
           <div className="feature-meta">
-            <time>{featuredPost.date}</time>
-            <Link to={`/blog/${featuredPost.slug}`}>Read the post <span aria-hidden="true">→</span></Link>
+            <time dateTime={toIsoDate(featuredPost.date)}>{featuredPost.date}</time>
+            <Link to={`/blog/${featuredPost.slug}/`}>Read the post <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -343,7 +395,7 @@ function BlogIndex() {
             <article className="post-card" key={post.slug}>
               <div className="post-card-top">
                 <span className="post-category">{post.category}</span>
-                <time>{post.date}</time>
+                <time dateTime={toIsoDate(post.date)}>{post.date}</time>
               </div>
               <h3>{post.title}</h3>
               <p>{post.excerpt}</p>
@@ -351,7 +403,7 @@ function BlogIndex() {
                 <div className="post-tags">
                   {post.tags.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
-                <Link to={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
+                <Link to={`/blog/${post.slug}/`} aria-label={`Read ${post.title}`}>
                   Read <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -367,23 +419,73 @@ function BlogIndex() {
 function BlogPost() {
   const { slug } = useParams();
   const post = posts.find((candidate) => candidate.slug === slug);
-  const path = `/blog/${slug}`;
+  const path = `/blog/${slug}/`;
+  const isoDate = post ? toIsoDate(post.date) : undefined;
+  const wordCount = post ? getPostWordCount(post) : 0;
+  const readingTime = post ? getReadingTimeMinutes(wordCount) : 0;
+  const postImage = post ? getFirstPostImage(post) : undefined;
+  const relatedPosts = post ? getRelatedPosts(post) : [];
 
   useSeo({
     title: post ? `${post.title} | Deep Pancholi` : 'Post not found | Deep Pancholi',
     description: post ? post.excerpt : SITE.description,
     path,
-    type: 'article',
-    publishedTime: post ? toIsoDate(post.date) : undefined,
+    type: post ? 'article' : 'website',
+    publishedTime: isoDate,
+    modifiedTime: isoDate,
+    image: postImage?.src,
+    imageAlt: postImage?.alt,
+    robots: post ? 'index, follow' : 'noindex, follow',
     schema: post
       ? {
           '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: post.title,
-          description: post.excerpt,
-          datePublished: toIsoDate(post.date),
-          author: { '@type': 'Person', name: SITE.author },
-          mainEntityOfPage: `${SITE.url}${path}`,
+          '@graph': [
+            {
+              '@type': 'BlogPosting',
+              headline: post.title,
+              description: post.excerpt,
+              datePublished: isoDate,
+              dateModified: isoDate,
+              articleSection: post.category,
+              keywords: post.tags.join(', '),
+              wordCount,
+              image: postImage ? `${SITE.url}${postImage.src}` : SITE.image,
+              author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/` },
+              publisher: {
+                '@type': 'Person',
+                name: SITE.author,
+                url: `${SITE.url}/`,
+                image: `${SITE.url}/profile.jpg`,
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': `${SITE.url}${path}`,
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Home',
+                  item: `${SITE.url}/`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Blog',
+                  item: `${SITE.url}/blog/`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: post.title,
+                  item: `${SITE.url}${path}`,
+                },
+              ],
+            },
+          ],
         }
       : undefined,
   });
@@ -393,18 +495,29 @@ function BlogPost() {
       <main className="blog-post-page">
         <p className="resume-eyebrow">Not found</p>
         <h1>That post does not exist.</h1>
-        <Link className="back-link" to="/blog">← Back to the archive</Link>
+        <Link className="back-link" to="/blog/">← Back to the archive</Link>
       </main>
     );
   }
 
   return (
     <main className="blog-post-page">
-      <Link className="back-link" to="/blog">← Back to the archive</Link>
+      <nav className="blog-breadcrumbs" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link to="/blog/">Blog</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{post.title}</span>
+      </nav>
+      <Link className="back-link" to="/blog/">← Back to the archive</Link>
       <header className="blog-post-header">
         <p className="post-category">{post.category}</p>
         <h1>{post.title}</h1>
-        <time>{post.date}</time>
+        <p className="blog-post-meta">
+          <time dateTime={isoDate}>{post.date}</time>
+          <span aria-hidden="true"> · </span>
+          <span>{readingTime} min read</span>
+        </p>
         <div className="post-tags post-header-tags">
           {post.tags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>
@@ -432,7 +545,7 @@ function BlogPost() {
                 <div key={`${post.slug}-${index}`} className="post-gallery">
                   {block.images.map((image) => (
                     <figure key={image.src}>
-                      <img src={image.src} alt={image.alt} loading="lazy" />
+                      <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
                       <figcaption>{image.alt}</figcaption>
                     </figure>
                   ))}
@@ -443,13 +556,13 @@ function BlogPost() {
             if (block.type === 'image') {
               return (
                 <figure key={`${post.slug}-${index}`} className="post-image">
-                  <img src={block.src} alt={block.alt} loading="lazy" />
+                  <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
                   {block.alt && <figcaption>{block.alt}</figcaption>}
                 </figure>
               );
             }
 
-            return <p key={`${post.slug}-${index}`} className="blog-subheading">{block.text}</p>;
+            return <h2 key={`${post.slug}-${index}`} className="blog-subheading">{block.text}</h2>;
           }
 
           return block.includes('\n')
@@ -457,6 +570,20 @@ function BlogPost() {
             : <p key={`${post.slug}-${index}`}>{block}</p>;
         })}
       </article>
+      {relatedPosts.length > 0 && (
+        <section className="related-posts" aria-labelledby="related-heading">
+          <h2 id="related-heading">Related posts</h2>
+          <div className="related-posts-grid">
+            {relatedPosts.map((related) => (
+              <Link className="related-post-card" key={related.slug} to={`/blog/${related.slug}/`}>
+                <span className="post-category">{related.category}</span>
+                <h3>{related.title}</h3>
+                <time dateTime={toIsoDate(related.date)}>{related.date}</time>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

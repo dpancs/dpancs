@@ -6,7 +6,19 @@ export default function Contact() {
     title: 'Contact | Deep Pancholi',
     description:
       'Get in touch with Deep Pancholi, Senior Software Engineering Manager writing about technology, engineering, and life. Send a message here.',
-    path: '/contact',
+    path: '/contact/',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      url: 'https://deepintheai.com/contact/',
+      name: 'Contact | Deep Pancholi',
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Deep Pancholi',
+        email: 'mailto:dpancholi@duck.com',
+        url: 'https://deepintheai.com/',
+      },
+    },
   });
 
   // State to track if the form was successfully submitted

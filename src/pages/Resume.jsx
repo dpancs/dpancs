@@ -80,7 +80,26 @@ function Resume() {
     title: 'Resume | Deep Pancholi',
     description:
       'Resume of Deep Pancholi, Senior Software Engineering Manager at Lyra Health. Engineering leadership across Intuit, startups, full-stack systems, and GenAI.',
-    path: '/resume',
+    path: '/resume/',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url: 'https://deepintheai.com/resume/',
+      name: 'Resume | Deep Pancholi',
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Deep Pancholi',
+        url: 'https://deepintheai.com/',
+        image: 'https://deepintheai.com/profile.jpg',
+        jobTitle: 'Senior Software Engineering Manager',
+        worksFor: { '@type': 'Organization', name: 'Lyra Health' },
+        alumniOf: [
+          { '@type': 'CollegeOrUniversity', name: 'University of Texas at Arlington' },
+          { '@type': 'CollegeOrUniversity', name: 'Nirma Institute of Technology' },
+        ],
+        sameAs: ['https://www.linkedin.com/in/deeppancholi/', 'https://x.com/DPancs'],
+      },
+    },
   });
 
   return (

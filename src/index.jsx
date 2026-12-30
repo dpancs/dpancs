@@ -1,13 +1,17 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client'; // 1. Notice the updated import path
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
 
 const container = document.getElementById('root');
-const root = createRoot(container); // 2. Create the root node
-
-root.render(
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+
+if (container.hasChildNodes()) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}

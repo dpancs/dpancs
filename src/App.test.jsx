@@ -81,15 +81,46 @@ test('renders Blog at the clean /blog route', async () => {
   expect(screen.getByRole('heading', { name: /notes on technology, life, and everything in between/i })).toBeInTheDocument();
   await waitFor(() => expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://deepintheai.com/blog',
+    'https://deepintheai.com/blog/',
   ));
 });
 
-test('renders a blog post at its clean slug route', () => {
+test('renders a blog post at its clean slug route with structured data and related posts', async () => {
   navigateTo('/blog/why-games-expire-consumer-rights-in-gaming');
   render(<App />);
 
   expect(screen.getByRole('heading', { name: /why games expire: consumer rights in gaming/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /the reality of digital ownership/i, level: 2 })).toBeInTheDocument();
+  expect(screen.getByRole('navigation', { name: /breadcrumb/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /related posts/i })).toBeInTheDocument();
+
+  await waitFor(() => expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://deepintheai.com/blog/why-games-expire-consumer-rights-in-gaming/',
+  ));
+  const jsonLd = JSON.parse(document.querySelector('script[data-seo-jsonld="true"]').textContent);
+  expect(jsonLd['@graph'].some((item) => item['@type'] === 'BlogPosting')).toBe(true);
+  expect(jsonLd['@graph'].some((item) => item['@type'] === 'BreadcrumbList')).toBe(true);
+});
+
+test('marks unknown routes and missing blog posts as noindex', async () => {
+  navigateTo('/does-not-exist');
+  const { unmount } = render(<App />);
+
+  expect(screen.getByRole('heading', { name: /that page does not exist/i })).toBeInTheDocument();
+  await waitFor(() => expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex, follow',
+  ));
+  unmount();
+
+  navigateTo('/blog/missing-post');
+  render(<App />);
+  expect(screen.getByRole('heading', { name: /that post does not exist/i })).toBeInTheDocument();
+  await waitFor(() => expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex, follow',
+  ));
 });
 
 test('renders Resume and Contact on their clean routes', () => {
@@ -169,6 +200,15 @@ test('shows a message when QR generation is requested with empty input', async (
   fireEvent.click(screen.getByRole('button', { name: /generate qr code/i }));
 
   expect(await screen.findByText(/enter text or a url to create a qr code/i)).toBeInTheDocument();
+});
+
+test('uses semantic headings for each utility tool on /utilities', () => {
+  navigateTo('/utilities');
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: /qr code generator/i, level: 2 })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /uuid v4 generator/i, level: 2 })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /lossless image compressor/i, level: 2 })).toBeInTheDocument();
 });
 
 test('GitHub Pages deep-link redirect and path restoration remain configured', () => {
