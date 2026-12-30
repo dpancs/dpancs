@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Exclude Regex Based Paths in Spring Boot | Deep Pancholi</title>
+    <meta name="description" content="A practical note on excluding a reserved path from a Spring Boot path-variable mapping using a regular expression." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Exclude Regex Based Paths in Spring Boot | Deep Pancholi" />
+    <meta property="og:description" content="A practical note on excluding a reserved path from a Spring Boot path-variable mapping using a regular expression." />
+    <meta property="og:url" content="https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Exclude Regex Based Paths in Spring Boot | Deep Pancholi" />
+    <meta name="twitter:description" content="A practical note on excluding a reserved path from a Spring Boot path-variable mapping using a regular expression." />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2018-11-30" />
+    <meta property="article:modified_time" content="2018-11-30" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Exclude Regex Based Paths in Spring Boot","description":"A practical note on excluding a reserved path from a Spring Boot path-variable mapping using a regular expression.","datePublished":"2018-11-30","dateModified":"2018-11-30","articleSection":"Coding","keywords":"Java, Spring Boot, Regex, APIs","wordCount":149,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"Exclude Regex Based Paths in Spring Boot","item":"https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Exclude Regex Based Paths in Spring Boot</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Coding</p><h1>Exclude Regex Based Paths in Spring Boot</h1><p class="blog-post-meta"><time dateTime="2018-11-30">November 30, 2018</time><span aria-hidden="true"> · </span><span>1<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Java</span><span>Spring Boot</span><span>Regex</span><span>APIs</span></div></header><article class="blog-post-body"><h2 class="blog-subheading">Question</h2><p>I have a controller with the following GetMapping</p><pre><code>@GetMapping(value = &quot;/dawson/v1/{dataType}&quot;, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+public ResponseEntity respondWithData(@PathVariable String dataType, @RequestParam(name = &quot;minDate&quot;) String min_date, @RequestParam(name = &quot;maxDate&quot;) String max_date, @RequestParam(USERID) String user_id, @RequestHeader(value = &quot;Authorization&quot;) String authorizationHeader) {</code></pre><p>where dataType can be one of either String, Map, Object or Calendar. I created another GetMapping as follows in a different class</p><pre><code>@GetMapping(value = &quot;/dawson/v1/signInReq&quot;)
+public ResponseEntity mySignInRequest(@RequestBody Map paramMap, HttpServletRequest request, HttpServletResponse response) {</code></pre><p>However, when I try to access the /dawson/v1/signInReq, I instead get a match with respondWithData method and not the mySignInRequest. So, Is there a way to exclude signInReq as a match for {dataType}?</p><h2 class="blog-subheading">Answer</h2><p>It seems like there is a way to exclude certain mapped paths in your mapping using regex.</p><p>@GetMapping(value = &quot;/dawson/v1/{dataType:^.*(?!signInReq)}&quot;, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)</p><p>As shown above, by using regular expression, we can filter out signInReq from the mapping of acceptable dataTypes.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/" data-discover="true"><span class="post-category">Coding</span><h3>Scheduled Call Forwarding Using Twilio, AWS Lambda &amp; API Gateway</h3><time dateTime="2016-10-17">October 17, 2016</time></a><a class="related-post-card" href="/blog/netflix-on-ubuntu/" data-discover="true"><span class="post-category">Coding</span><h3>Netflix on Ubuntu</h3><time dateTime="2013-10-23">October 23, 2013</time></a><a class="related-post-card" href="/blog/python-learning-intermediate-level/" data-discover="true"><span class="post-category">Coding</span><h3>Python learning: Intermediate level</h3><time dateTime="2013-09-18">September 18, 2013</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

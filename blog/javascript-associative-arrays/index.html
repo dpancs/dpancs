@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>JavaScript Associative Arrays | Deep Pancholi</title>
+    <meta name="description" content="Javascript Associative Arrays Lately, I have been getting my hands dirty with teeny weeny front end programming. I kept pestering my managers and lately…" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/javascript-associative-arrays/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="JavaScript Associative Arrays | Deep Pancholi" />
+    <meta property="og:description" content="Javascript Associative Arrays Lately, I have been getting my hands dirty with teeny weeny front end programming. I kept pestering my managers and lately…" />
+    <meta property="og:url" content="https://deepintheai.com/blog/javascript-associative-arrays/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="JavaScript Associative Arrays | Deep Pancholi" />
+    <meta name="twitter:description" content="Javascript Associative Arrays Lately, I have been getting my hands dirty with teeny weeny front end programming. I kept pestering my managers and lately…" />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2013-03-19" />
+    <meta property="article:modified_time" content="2013-03-19" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"JavaScript Associative Arrays","description":"Javascript Associative Arrays Lately, I have been getting my hands dirty with teeny weeny front end programming. I kept pestering my managers and lately they have started assigning bugs…","datePublished":"2013-03-19","dateModified":"2013-03-19","articleSection":"Coding","keywords":"Coding","wordCount":609,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/javascript-associative-arrays/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"JavaScript Associative Arrays","item":"https://deepintheai.com/blog/javascript-associative-arrays/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">JavaScript Associative Arrays</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Coding</p><h1>JavaScript Associative Arrays</h1><p class="blog-post-meta"><time dateTime="2013-03-19">March 19, 2013</time><span aria-hidden="true"> · </span><span>3<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Coding</span></div></header><article class="blog-post-body"><h2 class="blog-subheading">Javascript Associative Arrays</h2><p>Lately, I have been getting my hands dirty with teeny weeny front end programming. I kept pestering my managers and lately they have started assigning bugs to me so that I can learn more while fixing them. Today, while at work a weird bug came to our notice. We were using arrays to store some information and every time the page was accessed in a different manner, the ordering would change. I turned the pages of my reference book but it was of no help. Finally, I walked up to my superior’s desk and spoke to him about the issue. He took a look and after some research figured out “D’Oh this is because you are using Associative Array!!” My exact response was “What the hell is that??”</p><p>So, I went forth as a brave warrior into the darker realms of javascript, seeking the help of my guide in distress GOOGLE! Jokes apart, below is a summary and explanation of this new kind of animal in the JS zoo 🙂</p><h2 class="blog-subheading">Arrays</h2><p>Most of us who begin learning javascript have come across the regular array notations. Array can be defined in many ways as follows:</p><p>var Array = new Array(); Array[0] = &quot;Apple&quot;; Array[1] = &quot;Ball&quot;; You can also define arrays as follows:</p><p>var Array1 = [&quot;Lincoln&quot;,&quot;Ford&quot;,&quot;Honda&quot;]; var Array2 = [1,2,3,4]; var Array3 = [1,&quot;Apple&quot;,&#x27;s&#x27;]; As you can see above, Arrays can store numbers, strings or combination of both. An array that stores combination of these data is known as heterogeneous Array. However, one thing to notice here is that all these arrays store values in the form of integer index. For example, if I want to access Apple from Array3 above, I will access it using Array3[1]. Basically, In Array3, the integer 1 is stored at index 0, “Apple” is stored at index 1 and ‘s’ is stored at position 2. These Arrays are integer index based starting with integer 0.</p><h2 class="blog-subheading">Associative Arrays</h2><p>Now coming back to the topic at hand. In simple terms, Associative arrays are arrays where instead of having integer based indices, we use string indices!! They are very much similar to hashmaps in a sense that they have string keys and values. A simple example of this kind of Array is below:</p><p>var Array1 = new Array(); Array1[&quot;Name&quot;] = &quot;Lincoln&quot;; Array1[&quot;Model&quot;] = &quot;MKZ&quot;; Array1[&quot;Year&quot;] = 2013;</p><p>In the above code, you can use a different notation such as Array1.Name = “Lincoln”; and so on. The methods and properties that you would use with regular Array variable is not going to work with Associative arrays. So, if I do Array1.length here, it is going to evaluate to undefined. Neither will the push(), pop() and sort() going to work on this array. In the issue that I defined in the beginning, I was using a sort() method with my associative array which never worked and neither threw any error in the code execution leaving me perplexed about the reason for the failing logic. Also, regular for loop is not going to work here because Array1 has no integer based indices. You will have to use for – in loop here as follows:</p><p>for (var keySet in Array1) { console.log(&quot;For property &quot;+ keySet+&quot; the value is : &quot;+Array1[i]); //you can also output using Array1.i }</p><p>Basically, keySet in the code above is going to iterate over all the different keys (indices) of Array1. This approach is very similar to what we do for Objects and their properties. You can also try practicing this on CodeAcademy website using their scratchpad.</p><p>I hope this was helpful information and please leave your comments if you liked the article.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/netflix-on-ubuntu/" data-discover="true"><span class="post-category">Coding</span><h3>Netflix on Ubuntu</h3><time dateTime="2013-10-23">October 23, 2013</time></a><a class="related-post-card" href="/blog/python-learning-intermediate-level/" data-discover="true"><span class="post-category">Coding</span><h3>Python learning: Intermediate level</h3><time dateTime="2013-09-18">September 18, 2013</time></a><a class="related-post-card" href="/blog/removing-header-from-csv-file/" data-discover="true"><span class="post-category">Coding</span><h3>Removing header from CSV file</h3><time dateTime="2013-08-22">August 22, 2013</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

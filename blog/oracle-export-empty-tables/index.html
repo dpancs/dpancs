@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Oracle: Export empty tables | Deep Pancholi</title>
+    <meta name="description" content="When taking a database dump from Oracle 11g recently, I found that the export did not include tables that had 0 rows. The Oracle11g instance implements a…" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/oracle-export-empty-tables/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Oracle: Export empty tables | Deep Pancholi" />
+    <meta property="og:description" content="When taking a database dump from Oracle 11g recently, I found that the export did not include tables that had 0 rows. The Oracle11g instance implements a…" />
+    <meta property="og:url" content="https://deepintheai.com/blog/oracle-export-empty-tables/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Oracle: Export empty tables | Deep Pancholi" />
+    <meta name="twitter:description" content="When taking a database dump from Oracle 11g recently, I found that the export did not include tables that had 0 rows. The Oracle11g instance implements a…" />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2015-02-13" />
+    <meta property="article:modified_time" content="2015-02-13" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Oracle: Export empty tables","description":"When taking a database dump from Oracle 11g recently, I found that the export did not include tables that had 0 rows. The Oracle11g instance implements a space saving measure where if…","datePublished":"2015-02-13","dateModified":"2015-02-13","articleSection":"Technology","keywords":"Technology","wordCount":134,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/oracle-export-empty-tables/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"Oracle: Export empty tables","item":"https://deepintheai.com/blog/oracle-export-empty-tables/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Oracle: Export empty tables</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>Oracle: Export empty tables</h1><p class="blog-post-meta"><time dateTime="2015-02-13">February 13, 2015</time><span aria-hidden="true"> · </span><span>1<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Technology</span></div></header><article class="blog-post-body"><p>When taking a database dump from Oracle 11g recently, I found that the export did not include tables that had 0 rows. The Oracle11g instance implements a space saving measure where if your table has no data, it will not be exported. Space is allocated only when you add data to the table.</p><p>A workaround to the issue is to pre-allocate some space to such empty tables. Execute the following oracle queries to allocate space for all tables before taking the export:</p><pre><code>select &#x27;alter table &#x27;||table_name||&#x27; allocate extent;&#x27;
+from dba_tables
+where segment_created = &#x27;NO&#x27;
+and owner = &#x27;DB_USER;</code></pre><p>Running the above query will generate some alter table statements for all tables with empty data. Executing these SQL statements will allocate space to the empty tables and allow you to export and import such tables.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/lastpass-password-manager/" data-discover="true"><span class="post-category">Technology</span><h3>Lastpass Password Manager</h3><time dateTime="2016-06-18">June 18, 2016</time></a><a class="related-post-card" href="/blog/mongodb-3-0-authentication-issue/" data-discover="true"><span class="post-category">Technology</span><h3>MongoDB 3.0 Authentication Issue</h3><time dateTime="2015-09-30">September 30, 2015</time></a><a class="related-post-card" href="/blog/mongodb-java-driver-querybuilder-class/" data-discover="true"><span class="post-category">Technology</span><h3>Mongodb JAVA Driver: QueryBuilder class</h3><time dateTime="2014-11-11">November 11, 2014</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

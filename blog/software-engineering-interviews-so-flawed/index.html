@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Software Engineering Interviews: So Flawed | Deep Pancholi</title>
+    <meta name="description" content="After sitting on both sides of the interview table, some thoughts on puzzle questions, practical coding, and making technical hiring more human." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/software-engineering-interviews-so-flawed/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Software Engineering Interviews: So Flawed | Deep Pancholi" />
+    <meta property="og:description" content="After sitting on both sides of the interview table, some thoughts on puzzle questions, practical coding, and making technical hiring more human." />
+    <meta property="og:url" content="https://deepintheai.com/blog/software-engineering-interviews-so-flawed/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Software Engineering Interviews: So Flawed | Deep Pancholi" />
+    <meta name="twitter:description" content="After sitting on both sides of the interview table, some thoughts on puzzle questions, practical coding, and making technical hiring more human." />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2021-08-17" />
+    <meta property="article:modified_time" content="2021-08-17" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Software Engineering Interviews: So Flawed","description":"After sitting on both sides of the interview table, some thoughts on puzzle questions, practical coding, and making technical hiring more human.","datePublished":"2021-08-17","dateModified":"2021-08-17","articleSection":"Technology","keywords":"Engineering, Hiring, Interviews, LeetCode","wordCount":523,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/software-engineering-interviews-so-flawed/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"Software Engineering Interviews: So Flawed","item":"https://deepintheai.com/blog/software-engineering-interviews-so-flawed/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Software Engineering Interviews: So Flawed</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>Software Engineering Interviews: So Flawed</h1><p class="blog-post-meta"><time dateTime="2021-08-17">August 17, 2021</time><span aria-hidden="true"> · </span><span>3<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Engineering</span><span>Hiring</span><span>Interviews</span><span>LeetCode</span></div></header><article class="blog-post-body"><p>I have been a software engineer for the past 10 years now and recently I was wondering about how flawed the interview process for software developers is. I have been on both sides of the table, as an interviewer and interviewee, and feel like the whole LeetCode culture of interviews is not the right way to interview.</p><p>When I started working in the bay, the first internship I got was because of a referral. The interview was fully conducted on phone and the interviewer asked me basic questions on fundamentals of OOPS, JAVA and SQL. Given that it was internship, the interview was very easy to go through. Luckily, the internship transformed into a full time role. I have since switched 2 other jobs and here are my musings over the past 10 years.</p><h2 class="blog-subheading">NEVER ASK PUZZLES EVER</h2><p>This is something that has changed from the age of Google puzzlers. I never understood the reason behind how someone who is great at solving a puzzle question translates to someone who would be awesome at regular coding or spinning up a microservice. I am glad that we don’t have puzzles anymore in software engineering interviews or do we?</p><h2 class="blog-subheading">LEETCODE ALGORITHM Qs</h2><p>To me asking someone a DS/Algorithm question and expecting them to solve it is just a test of how they cram well. Algo questions are like puzzles… you either get it or you don’t! For some questions, you have to have seen them before otherwise there is no way an individual would be able to solve some of the hard ones.</p><p>I used to interview candidates when I was a junior engineer and I would solely base my decision on whether they solved a given problem or not. Now after 10 years, I find I give less weight to solving the problem but more to whether they can tell me something interesting about stuff listed on their resume. Does the candidate know why they used a certain technology and if they have understanding of what competing tools were available.</p><p>I do ask a coding question but super simple question to see if they have proper tests written, if edge cases are handled well and it is more of a dialogue to see if I would like working with the individual on daily basis.</p><p>I have noticed companies shifting a bit and doing a better job at hiring interviews. Interviews at Carta, Intuit, etc large organizations now give you a problem related to the company’s work and you are allowed to come up with a solution using your time, equipment and strategy and then walkthrough it. I find this is so much better as an interviewee can use whatever he wants as long as he delivers a good code, architecture and design.</p><p>The problems can be tuned for different needs (backend or frontend) allowing to gauge an individual’s skills quite fairly.</p><p>Lastly, with interviews being conducted virtually, I believe it should be imperative that both sides enable their webcam. It is a must if you are interviewee and to make the candidate feel comfortable, it should be a must for the interviewer as well.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/why-games-expire-consumer-rights-in-gaming/" data-discover="true"><span class="post-category">Technology</span><h3>Why Games Expire: Consumer Rights in Gaming</h3><time dateTime="2026-01-16">January 16, 2026</time></a><a class="related-post-card" href="/blog/sending-sms-with-twilio-using-node-js/" data-discover="true"><span class="post-category">Technology</span><h3>Sending SMS with Twilio Using Node.js</h3><time dateTime="2017-01-20">January 20, 2017</time></a><a class="related-post-card" href="/blog/windows-usb-external-hdd-on-osx/" data-discover="true"><span class="post-category">Technology</span><h3>Windows USB/External HDD on OSX</h3><time dateTime="2016-07-04">July 4, 2016</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

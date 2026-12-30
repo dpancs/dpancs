@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Mongodb JAVA Driver: QueryBuilder class | Deep Pancholi</title>
+    <meta name="description" content="I was recently assigned a task where I had to convert a SQL like where clause query into Mongo query on the fly. There are some good drivers available to do…" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Mongodb JAVA Driver: QueryBuilder class | Deep Pancholi" />
+    <meta property="og:description" content="I was recently assigned a task where I had to convert a SQL like where clause query into Mongo query on the fly. There are some good drivers available to do…" />
+    <meta property="og:url" content="https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Mongodb JAVA Driver: QueryBuilder class | Deep Pancholi" />
+    <meta name="twitter:description" content="I was recently assigned a task where I had to convert a SQL like where clause query into Mongo query on the fly. There are some good drivers available to do…" />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2014-11-11" />
+    <meta property="article:modified_time" content="2014-11-11" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Mongodb JAVA Driver: QueryBuilder class","description":"I was recently assigned a task where I had to convert a SQL like where clause query into Mongo query on the fly. There are some good drivers available to do the same but they are not…","datePublished":"2014-11-11","dateModified":"2014-11-11","articleSection":"Technology","keywords":"Technology","wordCount":956,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"Mongodb JAVA Driver: QueryBuilder class","item":"https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Mongodb JAVA Driver: QueryBuilder class</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>Mongodb JAVA Driver: QueryBuilder class</h1><p class="blog-post-meta"><time dateTime="2014-11-11">November 11, 2014</time><span aria-hidden="true"> · </span><span>5<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Technology</span></div></header><article class="blog-post-body"><p>I was recently assigned a task where I had to convert a SQL like where clause query into Mongo query on the fly. There are some good drivers available to do the same but they are not free. The best example is UnityJDBC but it was a bit expensive for our use case. The query needed to be super simple and we made the following assumptions:</p><ol><li><strong>We need to support simple SQL statements that don’t have brackets. Hence, type = exam and score &gt;= 60 is acceptable but type = exam and (score &gt;=60 or score &lt; 30) is not acceptable<!-- -->:</strong> </li><li><strong>The query will only work against double for &gt;, &lt;, &gt;=, &lt;= and will support String and Double datatype when querying for = and != operators.<!-- -->:</strong> </li></ol><p>We decided to come up with something in-house that would be sufficient enough to satisfy our needs and we can build on top of the framework over time like adding support for brackets, Logical operators like XOR, etc. Let’s use the following sample data to proceed with the example:</p><pre><code>{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb577&quot; }, &quot;student_id&quot; : 0, &quot;type&quot; : &quot;exam&quot;, &quot;score&quot; : 54.6535436362647 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb578&quot; }, &quot;student_id&quot; : 0, &quot;type&quot; : &quot;quiz&quot;, &quot;score&quot; : 31.95004496742112 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb579&quot; }, &quot;student_id&quot; : 0, &quot;type&quot; : &quot;homework&quot;, &quot;score&quot; : 14.8504576811645 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb57a&quot; }, &quot;student_id&quot; : 0, &quot;type&quot; : &quot;homework&quot;, &quot;score&quot; : 63.98402553675503 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb57b&quot; }, &quot;student_id&quot; : 1, &quot;type&quot; : &quot;exam&quot;, &quot;score&quot; : 74.20010837299897 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb57c&quot; }, &quot;student_id&quot; : 1, &quot;type&quot; : &quot;quiz&quot;, &quot;score&quot; : 96.76851542258362 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb57d&quot; }, &quot;student_id&quot; : 1, &quot;type&quot; : &quot;homework&quot;, &quot;score&quot; : 21.33260810416115 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb57e&quot; }, &quot;student_id&quot; : 1, &quot;type&quot; : &quot;homework&quot;, &quot;score&quot; : 44.31667452616328 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb57f&quot; }, &quot;student_id&quot; : 2, &quot;type&quot; : &quot;exam&quot;, &quot;score&quot; : 19.88180838833524 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb580&quot; }, &quot;student_id&quot; : 2, &quot;type&quot; : &quot;quiz&quot;, &quot;score&quot; : 1.528220212203968 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb581&quot; }, &quot;student_id&quot; : 2, &quot;type&quot; : &quot;homework&quot;, &quot;score&quot; : 60.9750047106029 }
+{ &quot;_id&quot; : { &quot;$oid&quot; : &quot;50906d7fa3c412bb040eb582&quot; }, &quot;student_id&quot; : 2, &quot;type&quot; : &quot;homework&quot;, &quot;score&quot; : 97.75889721343528 }</code></pre><p>Let me start by showing a simple program that we can use to get all records for student with student_id of 2. There are two classes available to allow us to do this.</p><p>1. Using BasicDBObject class:</p><pre><code>import java.net.UnknownHostException;
+import com.mongodb.BasicDBObject;
+import com.mongodb.DB;
+import com.mongodb.DBCollection;
+import com.mongodb.DBCursor;
+import com.mongodb.Mongo;
+
+public class BasicDBObjExample
+{
+
+public static void main(String[] args) throws UnknownHostException
+{
+// Connect to the Mongo database
+Mongo mongoConn = new Mongo(&quot;localhost&quot;, 27017);
+DB mongoDb = mongoConn.getDB(&quot;DP_TEST&quot;);
+DBCollection collection = mongoDb.getCollection(&quot;DATA&quot;);
+
+// Building the query parameters
+BasicDBObject studentFinder = new BasicDBObject();
+studentFinder.put(&quot;student_id&quot;, 2);
+
+// Fetch the records for the query.  collection.find() will return Cursor with records that match the query DBObject
+DBCursor dbCursor = collection.find(studentFinder);
+
+while(dbCursor.hasNext())
+System.out.println(dbCursor.next());
+}
+
+}</code></pre><p>2. Using QueryBuilder class:</p><pre><code>import java.net.UnknownHostException;
+import com.mongodb.QueryBuilder;
+import com.mongodb.DB;
+import com.mongodb.DBCollection;
+import com.mongodb.DBCursor;
+import com.mongodb.Mongo;
+
+public class QueryBuilderExample
+{
+
+public static void main(String[] args) throws UnknownHostException
+{
+// Connect to the Mongo database
+Mongo mongoConn = new Mongo(&quot;localhost&quot;, 27017);
+DB mongoDb = mongoConn.getDB(&quot;DP_TEST&quot;);
+DBCollection collection = mongoDb.getCollection(&quot;DATA&quot;);
+
+// Building the query parameters
+QueryBuilder studentFinder = new QueryBuilder();
+studentFinder.put(&quot;student_id&quot;).is(2);
+
+// Fetching the records for the query. get() method will convert QueryBuilder -&amp;gt; DBObject class of query parameters
+DBCursor dbCursor = collection.find(studentFinder.get());
+
+while(dbCursor.hasNext())
+System.out.println(dbCursor.next());
+}
+
+}</code></pre><p>Notice that both the examples return the same set of records. The only difference is in the way we construct the query to be run against the Mongo database. The QueryBuilder class comes handy when you have A &lt; 10 and A &gt; 20 kind of queries. For example, let us find records where student_id &gt; 0 but &lt; 2. The query construct will be as follows for BasicDBObject :</p><pre><code>BasicDBObject studentFinder = new BasicDBObject();
+studentFinder.put(&quot;student_id&quot;, new BasicDBObject(&quot;$gt&quot;, 0).append(&quot;$lt&quot;, 2));</code></pre><p>The syntax is simpler in case of QueryBuilder as follows :</p><pre><code>QueryBuilder studentFinder = new QueryBuilder();
+studentFinder.put(&quot;student_id&quot;).greaterThan(0).and(&quot;student_id&quot;).lessThan(2);</code></pre><p>Finally, based on the above example, we can create queries at run time. We are using groovy language and Java 1.7 for our framework and so the sample method to convert filter string at run time will be as follows:</p><pre><code>// Process queries of type A &gt; 10 and B &lt; 5 and B &gt; 1
+	private static QueryBuilder getQueryBuilderByString(String filter) {
+        if(filter == null || filter==&quot;&quot;) return null;
+        String[] filters = filter.split(&quot; &quot;);
+        QueryBuilder q2 = new QueryBuilder();
+        for (int i = 0; i &lt; filters.length; i++) {
+            if (i == 0) {
+                q2.put(filters[0]);
+                continue;
+            }
+            switch (filters[i]) {
+                case &quot;&gt;&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        q2.greaterThan(filters[i + 1].toDouble());
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                case &quot;&gt;=&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        q2.greaterThanEquals(filters[i + 1].toDouble());
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                case &quot;&lt;&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        q2.lessThan(filters[i + 1].toDouble());
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                case &quot;&lt;=&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        q2.lessThanEquals(filters[i + 1].toDouble());
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                case &quot;=&quot;:
+                case &quot;==&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        if (filters[i + 1].isDouble())
+                            q2.is(filters[i + 1].toDouble());
+                        else
+                            q2.is(filters[i + 1].toString());
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                case &quot;&lt;&gt;&quot;:
+                case &quot;!=&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        if (filters[i + 1].isDouble())
+                            q2.notEquals(filters[i + 1].toDouble());
+                        else
+                            q2.notEquals(filters[i + 1].toString());
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                case &quot;and&quot;:
+                case &quot;AND&quot;:
+                    if (i + 1 &lt;= filters.length)
+                        q2.and(filters[i + 1]);
+                    else
+                        return null;
+                    i += 1;
+                    break;
+                default:
+                    break;
+            }
+        }
+        return q2;
+    }</code></pre><p>Refer the QueryBuilder API documentation for more info.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/lastpass-password-manager/" data-discover="true"><span class="post-category">Technology</span><h3>Lastpass Password Manager</h3><time dateTime="2016-06-18">June 18, 2016</time></a><a class="related-post-card" href="/blog/mongodb-3-0-authentication-issue/" data-discover="true"><span class="post-category">Technology</span><h3>MongoDB 3.0 Authentication Issue</h3><time dateTime="2015-09-30">September 30, 2015</time></a><a class="related-post-card" href="/blog/oracle-export-empty-tables/" data-discover="true"><span class="post-category">Technology</span><h3>Oracle: Export empty tables</h3><time dateTime="2015-02-13">February 13, 2015</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

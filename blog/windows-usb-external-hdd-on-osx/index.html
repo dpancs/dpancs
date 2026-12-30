@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Windows USB/External HDD on OSX | Deep Pancholi</title>
+    <meta name="description" content="How to work with a Windows-formatted NTFS drive on a Mac without reformatting it and losing the data stored on it." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Windows USB/External HDD on OSX | Deep Pancholi" />
+    <meta property="og:description" content="How to work with a Windows-formatted NTFS drive on a Mac without reformatting it and losing the data stored on it." />
+    <meta property="og:url" content="https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Windows USB/External HDD on OSX | Deep Pancholi" />
+    <meta name="twitter:description" content="How to work with a Windows-formatted NTFS drive on a Mac without reformatting it and losing the data stored on it." />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2016-07-04" />
+    <meta property="article:modified_time" content="2016-07-04" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Windows USB/External HDD on OSX","description":"How to work with a Windows-formatted NTFS drive on a Mac without reformatting it and losing the data stored on it.","datePublished":"2016-07-04","dateModified":"2016-07-04","articleSection":"Technology","keywords":"Mac, Windows, Storage","wordCount":251,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"Windows USB/External HDD on OSX","item":"https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Windows USB/External HDD on OSX</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>Windows USB/External HDD on OSX</h1><p class="blog-post-meta"><time dateTime="2016-07-04">July 4, 2016</time><span aria-hidden="true"> · </span><span>2<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Mac</span><span>Windows</span><span>Storage</span></div></header><article class="blog-post-body"><p>It is such a pain to open any external hard drive or USB stick that has been written and formatted on a windows machine when trying to open it up on a macbook. I was trying to access photos on my external hard disk that had been originally formatted using a Windows 7 OS (thus NTFS file system) and I could only read the files on my macbook but make no edits to them.</p><p>I read online that there are some paid tools that allow you to access the files on such drives but I try not to pay for tools that I’ve never heard of. The other option is to re-format the drive on mac but that causes wiping out all data on the drive.</p><p>I came across the following steps that allow you to enable Mac OSX 10 to access files on such external hard drive without formatting it or losing any data. Note: You need to have sudo rights (or be the administrator with root privilege) to perform the operation.</p><p>sudo vi /etc/fstab</p><p>Add this line, replacing WESTERNDIGITAL with the name of your drive:</p><p>LABEL=WESTERNDIGITAL none ntfs rw,auto,nobrowse</p><p>Now, unmount the drive using disk utility or from the command line and mount it again.</p><pre><code>diskutil unmount WESTERNDIGITAL
+diskutil mount WESTERNDIGITAL</code></pre><p>If the drive name has spaces in it, you can use quotes around the name. You can find the name of the drive by running ls /Volumes/ and to open the drive in read-write mode, run open /Volumes/WESTERNDIGITAL.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/why-games-expire-consumer-rights-in-gaming/" data-discover="true"><span class="post-category">Technology</span><h3>Why Games Expire: Consumer Rights in Gaming</h3><time dateTime="2026-01-16">January 16, 2026</time></a><a class="related-post-card" href="/blog/software-engineering-interviews-so-flawed/" data-discover="true"><span class="post-category">Technology</span><h3>Software Engineering Interviews: So Flawed</h3><time dateTime="2021-08-17">August 17, 2021</time></a><a class="related-post-card" href="/blog/sending-sms-with-twilio-using-node-js/" data-discover="true"><span class="post-category">Technology</span><h3>Sending SMS with Twilio Using Node.js</h3><time dateTime="2017-01-20">January 20, 2017</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

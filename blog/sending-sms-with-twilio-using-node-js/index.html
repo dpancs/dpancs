@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Sending SMS with Twilio Using Node.js | Deep Pancholi</title>
+    <meta name="description" content="A compact Twilio and Node.js walkthrough for sending a first test message, including the setup details worth keeping nearby." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Sending SMS with Twilio Using Node.js | Deep Pancholi" />
+    <meta property="og:description" content="A compact Twilio and Node.js walkthrough for sending a first test message, including the setup details worth keeping nearby." />
+    <meta property="og:url" content="https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Sending SMS with Twilio Using Node.js | Deep Pancholi" />
+    <meta name="twitter:description" content="A compact Twilio and Node.js walkthrough for sending a first test message, including the setup details worth keeping nearby." />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2017-01-20" />
+    <meta property="article:modified_time" content="2017-01-20" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Sending SMS with Twilio Using Node.js","description":"A compact Twilio and Node.js walkthrough for sending a first test message, including the setup details worth keeping nearby.","datePublished":"2017-01-20","dateModified":"2017-01-20","articleSection":"Technology","keywords":"Node.js, Twilio, SMS","wordCount":152,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"Sending SMS with Twilio Using Node.js","item":"https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">Sending SMS with Twilio Using Node.js</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>Sending SMS with Twilio Using Node.js</h1><p class="blog-post-meta"><time dateTime="2017-01-20">January 20, 2017</time><span aria-hidden="true"> · </span><span>1<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Node.js</span><span>Twilio</span><span>SMS</span></div></header><article class="blog-post-body"><p>This blog post is more of a tutorial for myself.  Prior to trying this out, from the online twilio account buy a phone number that allows SMS communication.</p><p>The first step is to simple install twilio sdk for node using following command in the directory where you want to send messages from.</p><pre><code>mkdir ~/twilio-code
+cd ~/twilio-code
+npm install twilio</code></pre><p>Create a file under the directory twilio-code and name it sendTest.js</p><pre><code>var accountSid = &#x27;ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX&#x27;;
+var authToken = &#x27;0XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX&#x27;;
+
+//require the Twilio module and create a REST client
+var client = require(&#x27;twilio&#x27;)(accountSid, authToken);
+
+client.messages.create({
+  to: &quot;+11234567890&quot;,
+  from: &quot;+19876543210&quot;,
+  body: &quot;How you doin?&quot;,
+}, function(err, message) {
+  console.log(message.sid);
+});</code></pre><p>Now running node sendText.js command from the command line, you will be able to send the text message easily.  Each text message sent using twilio is charged some amount so be careful with your testing or use the test SID and AuthToken that Twilio provides.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/why-games-expire-consumer-rights-in-gaming/" data-discover="true"><span class="post-category">Technology</span><h3>Why Games Expire: Consumer Rights in Gaming</h3><time dateTime="2026-01-16">January 16, 2026</time></a><a class="related-post-card" href="/blog/software-engineering-interviews-so-flawed/" data-discover="true"><span class="post-category">Technology</span><h3>Software Engineering Interviews: So Flawed</h3><time dateTime="2021-08-17">August 17, 2021</time></a><a class="related-post-card" href="/blog/windows-usb-external-hdd-on-osx/" data-discover="true"><span class="post-category">Technology</span><h3>Windows USB/External HDD on OSX</h3><time dateTime="2016-07-04">July 4, 2016</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

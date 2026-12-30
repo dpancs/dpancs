@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>ORA-28001: The password has expired | Deep Pancholi</title>
+    <meta name="description" content="I am a heavy user of Oracle database and I have installed the Oracle 11g on my desktop at work. We use it as our primary database and I created several…" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/ora-28001-the-password-has-expired/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="ORA-28001: The password has expired | Deep Pancholi" />
+    <meta property="og:description" content="I am a heavy user of Oracle database and I have installed the Oracle 11g on my desktop at work. We use it as our primary database and I created several…" />
+    <meta property="og:url" content="https://deepintheai.com/blog/ora-28001-the-password-has-expired/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="ORA-28001: The password has expired | Deep Pancholi" />
+    <meta name="twitter:description" content="I am a heavy user of Oracle database and I have installed the Oracle 11g on my desktop at work. We use it as our primary database and I created several…" />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2014-06-20" />
+    <meta property="article:modified_time" content="2014-06-20" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"ORA-28001: The password has expired","description":"I am a heavy user of Oracle database and I have installed the Oracle 11g on my desktop at work. We use it as our primary database and I created several different instances of database…","datePublished":"2014-06-20","dateModified":"2014-06-20","articleSection":"Technology","keywords":"Technology","wordCount":346,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/ora-28001-the-password-has-expired/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"ORA-28001: The password has expired","item":"https://deepintheai.com/blog/ora-28001-the-password-has-expired/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">ORA-28001: The password has expired</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>ORA-28001: The password has expired</h1><p class="blog-post-meta"><time dateTime="2014-06-20">June 20, 2014</time><span aria-hidden="true"> · </span><span>2<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Technology</span></div></header><article class="blog-post-body"><p>I am a heavy user of Oracle database and I have installed the Oracle 11g on my desktop at work. We use it as our primary database and I created several different instances of database users on my local edition of the RDBMS. Recently, I logged into an old DB user that I had created on my desktop after quite some time. It was an older version of our software and so when the Services team reported a bug, I wanted to spin up the instance and try to debug the reason for the error.</p><p>When I tried logging into the DB, I kept getting the ORA-28001: The password has expired error. Now, I am familiar with changing password and I fired up a command prompt, logged in as the root. I ran the query below to change the password:</p><h2 class="blog-subheading">SQL&gt; ALTER USER system_36 IDENTIFIED BY system_36; –system_36 is the existing username and password</h2><p>When I tried logging in as system_36, it again gave me the same error of ORA-28001. On doing some research I found that by default the password expiry is set to 180 days. The account doesn’t fix itself simply by changing the password on it. I am outlining the solution that worked for me below:</p><h2 class="blog-subheading">1. Connect to the database with sysdba privileges (sys user). 2. Execute the following script to identify the profile for which you want to set the password life to unlimited from the regular 180 days default setting. SQL&gt; SELECT * FROM dba_profiles; 3. In case you want to apply the behavior to all future users, execute the query below else replace the DEFAULT profile with profile you want to change SQL&gt; ALTER PROFILE DEFAULT LIMIT PASSWORD_LIFE_TIME UNLIMITED; 4. Now to unlock the user account execute the following query SQL&gt; ALTER USER system_36 ACCOUNT UNLOCK; 5. Now you can change the password/apply the existing one again using the following query SQL&gt; ALTER USER system_36 IDENTIFIED BY system_36;</h2><p>The user information is stored in dba_users table if you want to check and unlock other users on the same server.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/lastpass-password-manager/" data-discover="true"><span class="post-category">Technology</span><h3>Lastpass Password Manager</h3><time dateTime="2016-06-18">June 18, 2016</time></a><a class="related-post-card" href="/blog/mongodb-3-0-authentication-issue/" data-discover="true"><span class="post-category">Technology</span><h3>MongoDB 3.0 Authentication Issue</h3><time dateTime="2015-09-30">September 30, 2015</time></a><a class="related-post-card" href="/blog/oracle-export-empty-tables/" data-discover="true"><span class="post-category">Technology</span><h3>Oracle: Export empty tables</h3><time dateTime="2015-02-13">February 13, 2015</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

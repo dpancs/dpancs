@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Deep Pancholi — Blog</title>
+    <link>https://deepintheai.com/blog/</link>
+    <description>Personal essays, practical engineering notes, and observations about technology, phones, travel, food, and life by Deep Pancholi.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 16 Jan 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://deepintheai.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why Games Expire: Consumer Rights in Gaming</title>
+      <link>https://deepintheai.com/blog/why-games-expire-consumer-rights-in-gaming/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/why-games-expire-consumer-rights-in-gaming/</guid>
+      <pubDate>Fri, 16 Jan 2026 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>Modern games can disappear when the servers behind them shut down. A look at digital ownership, subscriptions, and why game preservation matters.</description>
+    </item>
+    <item>
+      <title>Software Engineering Interviews: So Flawed</title>
+      <link>https://deepintheai.com/blog/software-engineering-interviews-so-flawed/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/software-engineering-interviews-so-flawed/</guid>
+      <pubDate>Tue, 17 Aug 2021 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>After sitting on both sides of the interview table, some thoughts on puzzle questions, practical coding, and making technical hiring more human.</description>
+    </item>
+    <item>
+      <title>From Android Back to iOS</title>
+      <link>https://deepintheai.com/blog/from-android-back-to-ios/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/from-android-back-to-ios/</guid>
+      <pubDate>Fri, 12 Jun 2020 00:00:00 GMT</pubDate>
+      <category>Cell Phones</category>
+      <description>What I missed after moving from a Google Pixel to an iPhone, including split screen, language support, screen pinning, and voice assistants.</description>
+    </item>
+    <item>
+      <title>Home Sweet Home!</title>
+      <link>https://deepintheai.com/blog/home-sweet-home/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/home-sweet-home/</guid>
+      <pubDate>Thu, 30 Apr 2020 00:00:00 GMT</pubDate>
+      <category>Personal</category>
+      <description>A reflection on the places that become home, the memories held inside them, and the feeling of returning to a childhood couch.</description>
+    </item>
+    <item>
+      <title>Why Air India Why??!!</title>
+      <link>https://deepintheai.com/blog/why-air-india-why/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/why-air-india-why/</guid>
+      <pubDate>Wed, 27 Nov 2019 00:00:00 GMT</pubDate>
+      <category>Travel &amp; Food</category>
+      <description>A frustrating flight experience turns into a broader question about service, safety, and what passengers should expect from a national carrier.</description>
+    </item>
+    <item>
+      <title>Exclude Regex Based Paths in Spring Boot</title>
+      <link>https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/exclude-regex-based-paths-in-spring-boot/</guid>
+      <pubDate>Fri, 30 Nov 2018 00:00:00 GMT</pubDate>
+      <category>Coding</category>
+      <description>A practical note on excluding a reserved path from a Spring Boot path-variable mapping using a regular expression.</description>
+    </item>
+    <item>
+      <title>Blessed with a daughter</title>
+      <link>https://deepintheai.com/blog/blessed-with-a-daughter/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/blessed-with-a-daughter/</guid>
+      <pubDate>Mon, 06 Aug 2018 00:00:00 GMT</pubDate>
+      <category>Uncategorized</category>
+      <description>A personal update about family, returning to writing, and the move from startup work to a larger engineering organization.</description>
+    </item>
+    <item>
+      <title>Sending SMS with Twilio Using Node.js</title>
+      <link>https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/sending-sms-with-twilio-using-node-js/</guid>
+      <pubDate>Fri, 20 Jan 2017 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>A compact Twilio and Node.js walkthrough for sending a first test message, including the setup details worth keeping nearby.</description>
+    </item>
+    <item>
+      <title>Scheduled Call Forwarding Using Twilio, AWS Lambda &amp; API Gateway</title>
+      <link>https://deepintheai.com/blog/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/scheduled-call-forwarding-with-twilio-aws-lambda-api-gateway/</guid>
+      <pubDate>Mon, 17 Oct 2016 00:00:00 GMT</pubDate>
+      <category>Coding</category>
+      <description>Design notes and implementation steps for routing calls to different destinations based on the time of day.</description>
+    </item>
+    <item>
+      <title>Windows USB/External HDD on OSX</title>
+      <link>https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/windows-usb-external-hdd-on-osx/</guid>
+      <pubDate>Mon, 04 Jul 2016 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>How to work with a Windows-formatted NTFS drive on a Mac without reformatting it and losing the data stored on it.</description>
+    </item>
+    <item>
+      <title>White Water Rafting</title>
+      <link>https://deepintheai.com/blog/white-water-rafting/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/white-water-rafting/</guid>
+      <pubDate>Tue, 28 Jun 2016 00:00:00 GMT</pubDate>
+      <category>Travel and Food</category>
+      <description>With sunny summer days around in the month of June, a friend of mine decided to arrange for white water rafting trip. Having never done it before, it seemed like a really swell idea and…</description>
+    </item>
+    <item>
+      <title>Lastpass Password Manager</title>
+      <link>https://deepintheai.com/blog/lastpass-password-manager/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/lastpass-password-manager/</guid>
+      <pubDate>Sat, 18 Jun 2016 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>I was recently introduced to this Chrome browser extension called Lastpass. This is a really handy extension that allows you to store passwords for multiple sites. The advantage is that…</description>
+    </item>
+    <item>
+      <title>Captain America : Civil War Review</title>
+      <link>https://deepintheai.com/blog/captain-america-civil-war-review/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/captain-america-civil-war-review/</guid>
+      <pubDate>Wed, 11 May 2016 00:00:00 GMT</pubDate>
+      <category>Movies</category>
+      <description>**** Star movie! Captain America: Civil War could very well have been named Avengers as it includes one and all from the Marvel universe. We have Captain America, Iron Man, Ant Man,…</description>
+    </item>
+    <item>
+      <title>The Comcast Nightmare</title>
+      <link>https://deepintheai.com/blog/the-comcast-nightmare/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/the-comcast-nightmare/</guid>
+      <pubDate>Sat, 07 May 2016 00:00:00 GMT</pubDate>
+      <category>Uncategorized</category>
+      <description>After using streaming services like Netflix, hulu, etc. I found a deal with Comcast where they offered a nice TV and Internet bundle for around 50 bucks. I signed up for a deal after…</description>
+    </item>
+    <item>
+      <title>T-Mobile Torture</title>
+      <link>https://deepintheai.com/blog/t-mobile-torture/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/t-mobile-torture/</guid>
+      <pubDate>Sun, 14 Feb 2016 00:00:00 GMT</pubDate>
+      <category>Cell Phones</category>
+      <description>I moved to T-mobile last year and apart from occasional glitches, the service is good for what you pay. However, last week we split our family plan into two separate plans. I started…</description>
+    </item>
+    <item>
+      <title>North Yellowstone: Winter 2015</title>
+      <link>https://deepintheai.com/blog/north-yellowstone-winter-2015/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/north-yellowstone-winter-2015/</guid>
+      <pubDate>Sun, 06 Dec 2015 00:00:00 GMT</pubDate>
+      <category>Travel and Food</category>
+      <description>My vacation in North Yellowstone during Thanksgiving 2015.</description>
+    </item>
+    <item>
+      <title>Prem Ratan Dhan Payo : Maine Sardard payo</title>
+      <link>https://deepintheai.com/blog/prem-ratan-dhan-payo-maine-sardard-payo/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/prem-ratan-dhan-payo-maine-sardard-payo/</guid>
+      <pubDate>Sun, 15 Nov 2015 00:00:00 GMT</pubDate>
+      <category>Movies</category>
+      <description>The Cast As in all Sooraj Barjatya directed movies, there is a huge starcast here. The primary stars are Salman Khan in double role, Sonam Kapoor, Deepak Dobriyal, Anupam Kher, Armaan…</description>
+    </item>
+    <item>
+      <title>MongoDB 3.0 Authentication Issue</title>
+      <link>https://deepintheai.com/blog/mongodb-3-0-authentication-issue/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/mongodb-3-0-authentication-issue/</guid>
+      <pubDate>Wed, 30 Sep 2015 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>We upgraded to MongoDB 3.0 version and that caused some of the tools that we used for visualization of Mongo data to stop working. We use Robomongo at my workplace and it started failing…</description>
+    </item>
+    <item>
+      <title>Motorcycle DL389 in US</title>
+      <link>https://deepintheai.com/blog/motorcycle-dl389-in-us/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/motorcycle-dl389-in-us/</guid>
+      <pubDate>Sun, 20 Sep 2015 00:00:00 GMT</pubDate>
+      <category>Travel and Food</category>
+      <description>I’ve always loved riding a bike. In India, it provides the advantage of finding easy parking, faster maneuverability and it takes up less space in the garage. I owned a 100cc Splendor in…</description>
+    </item>
+    <item>
+      <title>The Spy: Movie Review</title>
+      <link>https://deepintheai.com/blog/the-spy-movie-review/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/the-spy-movie-review/</guid>
+      <pubDate>Sat, 13 Jun 2015 00:00:00 GMT</pubDate>
+      <category>Movies</category>
+      <description>THE CAST Spy is a movie directed by Paul Feig and stars Melissa McCarthy, Jason Statham, Jude Law, Rose Byrne, Miranda Hart, Allison Janney and Bobby Cannavale in prominent roles. It…</description>
+    </item>
+    <item>
+      <title>Toyota Prius: My new car</title>
+      <link>https://deepintheai.com/blog/toyota-prius-my-new-car/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/toyota-prius-my-new-car/</guid>
+      <pubDate>Sun, 12 Apr 2015 00:00:00 GMT</pubDate>
+      <category>Uncategorized</category>
+      <description>I moved to San Jose last year from San Francisco but my workplace is still located in San Bruno. This means driving about 35 miles one way on US-101 or 44 miles on 280. I guess taking…</description>
+    </item>
+    <item>
+      <title>Cricket</title>
+      <link>https://deepintheai.com/blog/cricket/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/cricket/</guid>
+      <pubDate>Sun, 15 Mar 2015 00:00:00 GMT</pubDate>
+      <category>Uncategorized</category>
+      <description>Finally, after almost 7 years I played cricket over the weekend. It was fun playing with tennis ball on a small pitch with all sorts of weird rules. Hitting the ball hard – out, one…</description>
+    </item>
+    <item>
+      <title>Oracle: Export empty tables</title>
+      <link>https://deepintheai.com/blog/oracle-export-empty-tables/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/oracle-export-empty-tables/</guid>
+      <pubDate>Fri, 13 Feb 2015 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>When taking a database dump from Oracle 11g recently, I found that the export did not include tables that had 0 rows. The Oracle11g instance implements a space saving measure where if…</description>
+    </item>
+    <item>
+      <title>TCS Layoffs Controversy</title>
+      <link>https://deepintheai.com/blog/tcs-layoffs-controversy/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/tcs-layoffs-controversy/</guid>
+      <pubDate>Thu, 15 Jan 2015 00:00:00 GMT</pubDate>
+      <category>Uncategorized</category>
+      <description>Recently, there has been too much hoopla in the news about the exit interviews being conducted at Tata Consultancy Services (TCS). TCS is one of the largest Indian IT firms and they…</description>
+    </item>
+    <item>
+      <title>Mongodb JAVA Driver: QueryBuilder class</title>
+      <link>https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/</link>
+      <guid isPermaLink="true">https://deepintheai.com/blog/mongodb-java-driver-querybuilder-class/</guid>
+      <pubDate>Tue, 11 Nov 2014 00:00:00 GMT</pubDate>
+      <category>Technology</category>
+      <description>I was recently assigned a task where I had to convert a SQL like where clause query into Mongo query on the fly. There are some good drivers available to do the same but they are not…</description>
+    </item>
+  </channel>
+</rss>

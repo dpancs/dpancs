@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>Developer Utilities | Deep Pancholi</title>
+    <meta name="description" content="Free browser-based developer utilities by Deep Pancholi: generate UUIDs and QR codes, and compress PNG, JPEG, or SVG images." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/utilities/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Developer Utilities | Deep Pancholi" />
+    <meta property="og:description" content="Free browser-based developer utilities by Deep Pancholi: generate UUIDs and QR codes, and compress PNG, JPEG, or SVG images." />
+    <meta property="og:url" content="https://deepintheai.com/utilities/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="Developer Utilities | Deep Pancholi" />
+    <meta name="twitter:description" content="Free browser-based developer utilities by Deep Pancholi: generate UUIDs and QR codes, and compress PNG, JPEG, or SVG images." />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@type":"WebApplication","name":"Developer Utilities by Deep Pancholi","url":"https://deepintheai.com/utilities/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side developer utilities to generate QR codes and UUID v4 identifiers, and losslessly compress PNG or SVG images in your browser.","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"}}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a class="" href="/blog/" data-discover="true">Blog</a><a aria-current="page" class="active" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="utilities-page"><section class="utilities-card"><p class="resume-eyebrow">Handy tools</p><h1>Utilities</h1><p class="utilities-intro">A few focused tools for everyday software engineering tasks.</p><div class="utilities-tools"><section class="qr-tool" aria-labelledby="qr-tool-heading"><div class="utility-heading"><div><h2 class="utility-label" id="qr-tool-heading">QR code generator</h2><p class="utility-description">Turn text or a URL into a QR code. Generation happens in your browser.</p></div></div><form class="qr-form"><label for="qr-input">Text or URL</label><textarea id="qr-input" rows="3" placeholder="https://example.com"></textarea><button type="submit">Generate QR code</button></form><p class="qr-status" role="status" aria-live="polite"></p></section><div class="uuid-tool"><div class="uuid-tool-heading"><div><h2 class="utility-label">UUID v4 generator</h2><p class="utility-description">A random identifier for development and testing.</p></div><span class="uuid-version">v4</span></div><button type="button">Generate UUID</button><div class="uuid-output-row"><output class="uuid-output" aria-live="polite" aria-label="Generated UUID">Your UUID will appear here</output><button class="copy-button" type="button" aria-label="Copy generated UUID" title="Copy generated UUID" disabled=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="9" y="9" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button></div><span class="copy-status" aria-live="polite"></span></div><div class="image-tool"><div class="utility-heading"><div><h2 class="utility-label">Lossless image compressor</h2><p class="utility-description">Losslessly reduce PNG or SVG size. JPEGs are preserved because recompressing them would lose quality. Your image stays on your device.</p></div></div><label class="file-picker">Choose PNG, JPEG, or SVG<input type="file" accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg"/></label><span class="compression-status" aria-live="polite"></span></div></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content="Deep Pancholi" />
+    <link rel="alternate" type="application/rss+xml" title="Deep Pancholi — Blog RSS Feed" href="https://deepintheai.com/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Restore clean paths redirected by public/404.html before React starts.
+      (function (location) {
+        if (location.search[1] === '/') {
+          var decoded = location.search
+            .slice(1)
+            .split('&')
+            .map(function (part) { return part.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, location.pathname.slice(0, -1) + decoded + location.hash);
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BKynjwtR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FEUq5aDp.css">
+      <title>MongoDB 3.0 Authentication Issue | Deep Pancholi</title>
+    <meta name="description" content="We upgraded to MongoDB 3.0 version and that caused some of the tools that we used for visualization of Mongo data to stop working. We use Robomongo at my…" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://deepintheai.com/blog/mongodb-3-0-authentication-issue/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Deep Pancholi" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="MongoDB 3.0 Authentication Issue | Deep Pancholi" />
+    <meta property="og:description" content="We upgraded to MongoDB 3.0 version and that caused some of the tools that we used for visualization of Mongo data to stop working. We use Robomongo at my…" />
+    <meta property="og:url" content="https://deepintheai.com/blog/mongodb-3-0-authentication-issue/" />
+    <meta property="og:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DPancs" />
+    <meta name="twitter:creator" content="@DPancs" />
+    <meta name="twitter:title" content="MongoDB 3.0 Authentication Issue | Deep Pancholi" />
+    <meta name="twitter:description" content="We upgraded to MongoDB 3.0 version and that caused some of the tools that we used for visualization of Mongo data to stop working. We use Robomongo at my…" />
+    <meta name="twitter:image" content="https://deepintheai.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Deep Pancholi — Senior Software Engineering Manager" />
+    <meta property="article:published_time" content="2015-09-30" />
+    <meta property="article:modified_time" content="2015-09-30" />
+    <script type="application/ld+json" data-seo-jsonld="true">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"MongoDB 3.0 Authentication Issue","description":"We upgraded to MongoDB 3.0 version and that caused some of the tools that we used for visualization of Mongo data to stop working. We use Robomongo at my workplace and it started failing…","datePublished":"2015-09-30","dateModified":"2015-09-30","articleSection":"Technology","keywords":"Technology","wordCount":229,"image":"https://deepintheai.com/og-image.jpg","author":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/"},"publisher":{"@type":"Person","name":"Deep Pancholi","url":"https://deepintheai.com/","image":"https://deepintheai.com/profile.jpg"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://deepintheai.com/blog/mongodb-3-0-authentication-issue/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deepintheai.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://deepintheai.com/blog/"},{"@type":"ListItem","position":3,"name":"MongoDB 3.0 Authentication Issue","item":"https://deepintheai.com/blog/mongodb-3-0-authentication-issue/"}]}]}</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="App"><header class="App-header"><nav class="App-nav" aria-label="Main navigation"><a class="" href="/" data-discover="true">Home</a><a class="" href="/resume/" data-discover="true">Resume</a><a aria-current="page" class="active" href="/blog/" data-discover="true">Blog</a><a class="" href="/utilities/" data-discover="true">Utilities</a><a class="" href="/contact/" data-discover="true">Contact</a></nav></header><main class="blog-post-page"><nav class="blog-breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/blog/" data-discover="true">Blog</a><span aria-hidden="true">/</span><span aria-current="page">MongoDB 3.0 Authentication Issue</span></nav><a class="back-link" href="/blog/" data-discover="true">← Back to the archive</a><header class="blog-post-header"><p class="post-category">Technology</p><h1>MongoDB 3.0 Authentication Issue</h1><p class="blog-post-meta"><time dateTime="2015-09-30">September 30, 2015</time><span aria-hidden="true"> · </span><span>2<!-- --> min read</span></p><div class="post-tags post-header-tags"><span>Technology</span></div></header><article class="blog-post-body"><p>We upgraded to MongoDB 3.0 version and that caused some of the tools that we used for visualization of Mongo data to stop working. We use Robomongo at my workplace and it started failing with Authentication error. The error I saw was as follows:</p><p>Failed to authenticate admin@admin with mechanism MONGODB-CR: AuthenticationFailed MONGODB-CR credentials missing in the user document</p><p>There is a JIRA ticket that is open on the Mongo Issue list which can be found here. As mentioned in the issue, MONGODB_CR was an older authentication algorithm that was used prior to 3.x versions. This causes third party tools to stop working when we move to Mongo 3.x because they still try to authenticate using the older mechanism instead of using the newer SCRAM-SHA-1. I had to perform the following steps to fix the issue and it seems to have worked:</p><ol><li><strong>Start MongoDB in non authenticated mode. From the command line, it will be the command<!-- -->:</strong> </li></ol><p>mongod</p><p>use admin</p><pre><code>var schema = db.system.version.findOne({&quot;_id&quot; : &quot;authSchema&quot;})
+schema.currentVersion = 3
+db.system.version.save(schema)</code></pre><p>Once the above change is applied, I still was not able to use mongo with authentication. I had to drop and recreate existing users for Robomongo to successfully connect to mongo db in authenticated mode. Once the third party tools also upgrade to work with proper authentication, refer to the link here to again upgrade to using the SCRAM-SHA-1.</p></article><section class="related-posts" aria-labelledby="related-heading"><h2 id="related-heading">Related posts</h2><div class="related-posts-grid"><a class="related-post-card" href="/blog/lastpass-password-manager/" data-discover="true"><span class="post-category">Technology</span><h3>Lastpass Password Manager</h3><time dateTime="2016-06-18">June 18, 2016</time></a><a class="related-post-card" href="/blog/oracle-export-empty-tables/" data-discover="true"><span class="post-category">Technology</span><h3>Oracle: Export empty tables</h3><time dateTime="2015-02-13">February 13, 2015</time></a><a class="related-post-card" href="/blog/mongodb-java-driver-querybuilder-class/" data-discover="true"><span class="post-category">Technology</span><h3>Mongodb JAVA Driver: QueryBuilder class</h3><time dateTime="2014-11-11">November 11, 2014</time></a></div></section></main><footer class="App-footer"><nav class="App-footer-links" aria-label="Social links"><a href="https://www.linkedin.com/in/deeppancholi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DPancs" target="_blank" rel="noopener noreferrer">Twitter</a><a href="mailto:dpancholi@duck.com">Email</a></nav><p>© 2026 Deep Pancholi</p></footer></div></div>
+  </body>
+</html>
